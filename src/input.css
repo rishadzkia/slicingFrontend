@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Pengaturan dasar HTML dan Body */
+  html {
+    @apply scroll-smooth font-sans;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-white text-neutral antialiased;
+    @apply dark:bg-dark-base-100 dark:text-dark-base-text;
+  }
+  
+  /* Pengaturan font heading */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-bold text-neutral-dark;
+    @apply dark:text-dark-base-heading;
+  }
+
+  /* Ukuran heading responsif */
+  h1 { @apply text-4xl md:text-5xl; }
+  h2 { @apply text-3xl md:text-4xl; }
+  h3 { @apply text-2xl md:text-3xl; }
+  h4 { @apply text-xl md:text-2xl; }
+  h5 { @apply text-lg md:text-xl; }
+  h6 { @apply text-base md:text-lg; }
+}
+
+@layer components {
+  /* Komponen Tombol */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md px-5 py-2.5 font-semibold text-center transition-all duration-300 ease-in-out;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+    @apply dark:focus:ring-offset-dark-base-100;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-white shadow-sm;
+    @apply hover:bg-primary-dark;
+    @apply focus:ring-primary-light;
+    @apply dark:bg-dark-primary dark:hover:bg-dark-primary-dark dark:focus:ring-dark-primary-light;
+  }
+  .btn-secondary {
+    @apply btn bg-secondary text-neutral shadow-sm;
+    @apply hover:bg-secondary-dark;
+    @apply focus:ring-secondary-dark;
+    @apply dark:bg-dark-secondary dark:text-dark-base-text dark:hover:bg-dark-secondary-dark dark:focus:ring-dark-secondary-dark;
+  }
+  .btn-ghost {
+    @apply btn text-neutral hover:bg-neutral-light/50;
+    @apply dark:text-dark-base-text dark:hover:bg-dark-base-200;
+  }
+  .btn-icon {
+    @apply inline-flex items-center justify-center rounded-full p-2;
+    @apply text-neutral/70 hover:text-neutral hover:bg-neutral-light/50;
+    @apply dark:text-dark-base-text/70 dark:hover:text-dark-base-text dark:hover:bg-dark-base-200;
+    @apply transition-colors duration-200;
+  }
+
+  /* Komponen Card */
+  .card {
+    @apply overflow-hidden rounded-lg bg-white shadow-lg;
+    @apply dark:bg-dark-base-200 dark:shadow-dark-neutral/20;
+  }
+  .card-body {
+    @apply p-6;
+  }
+
+  /* Komponen Form (Override @tailwindcss/forms) */
+  .form-input,
+  .form-textarea,
+  .form-select,
+  .form-multiselect {
+    @apply w-full rounded-md border-neutral-light/50 bg-white text-neutral shadow-sm;
+    @apply focus:border-primary focus:ring-1 focus:ring-primary;
+    @apply dark:border-dark-base-300 dark:bg-dark-base-200 dark:text-dark-base-text;
+    @apply dark:focus:border-dark-primary dark:focus:ring-dark-primary;
+    @apply transition duration-200;
+  }
+  .form-input::placeholder,
+  .form-textarea::placeholder {
+    @apply text-neutral/50 dark:text-dark-base-text/50;
+  }
+  .form-checkbox,
+  .form-radio {
+    @apply rounded border-neutral-light/50 text-primary shadow-sm;
+    @apply focus:ring-primary focus:ring-offset-0;
+    @apply dark:border-dark-base-300 dark:bg-dark-base-200;
+    @apply dark:text-dark-primary dark:focus:ring-dark-primary dark:focus:ring-offset-dark-base-100;
+  }
+
+  /* Komponen Modal */
+  .modal-backdrop {
+    @apply fixed inset-0 z-40 bg-neutral-dark/60 backdrop-blur-sm;
+    @apply dark:bg-dark-neutral-dark/70;
+  }
+  .modal-box {
+    @apply fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2;
+    @apply rounded-lg bg-white p-6 shadow-2xl;
+    @apply dark:bg-dark-base-200;
+  }
+
+  /* Komponen Badge */
+  .badge {
+    @apply inline-flex items-center rounded-full px-3 py-0.5 text-sm font-medium;
+  }
+  .badge-primary {
+    @apply badge bg-primary-light/20 text-primary-dark;
+    @apply dark:bg-dark-primary/20 dark:text-dark-primary-light;
+  }
+  .badge-accent {
+    @apply badge bg-accent/20 text-accent-dark;
+    @apply dark:bg-dark-accent/20 dark:text-dark-accent;
+  }
+
+  /* Komponen Alert */
+  .alert {
+    @apply rounded-lg border p-4;
+  }
+  .alert-info {
+    @apply border-info/50 bg-info/10 text-info-dark;
+    @apply dark:border-info-dark/50 dark:bg-info-dark/10 dark:text-info;
+  }
+  .alert-success {
+    @apply border-success/50 bg-success/10 text-success-dark;
+    @apply dark:border-success-dark/50 dark:bg-success-dark/10 dark:text-success;
+  }
+
+  /* Utility untuk container */
+  .container-auto {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+

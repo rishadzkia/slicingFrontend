@@ -1,0 +1,14 @@
+{
+  "name": "tailwind-alpine-slicing",
+  "version": "1.0.0",
+  "description": "Slicing project for Hajj/Umrah travel website",
+  "type": "module",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.7",
+    "tailwindcss": "^3.4.1"
+  }
+}

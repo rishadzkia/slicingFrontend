@@ -1,6 +1,226 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/forms';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-primary: #3b82f6;
+  --color-primary-light: #60a5fa;
+  --color-primary-dark: #2563eb;
+
+  --color-secondary: #f8f9fa;
+  --color-secondary-dark: #e9ecef;
+
+  --color-accent: #f59e0b;
+  --color-accent-dark: #d97706;
+
+  --color-neutral-light: #f8f9fa;
+  --color-neutral: #343a40;
+  --color-neutral-dark: #212529;
+
+  --color-dark-primary: #3b82f6;
+  --color-dark-primary-light: #60a5fa;
+  --color-dark-primary-dark: #2563eb;
+
+  --color-dark-secondary: #1f2937;
+  --color-dark-secondary-dark: #111827;
+
+  --color-dark-accent: #f59e0b;
+  --color-dark-accent-dark: #d97706;
+
+  --color-dark-neutral-light: #4b5563;
+  --color-dark-neutral: #374151;
+  --color-dark-neutral-dark: #1f2937;
+
+  --color-dark-base-100: #111827;
+  --color-dark-base-200: #1f2937;
+  --color-dark-base-300: #374151;
+  --color-dark-base-text: #e5e7eb;
+  --color-dark-base-heading: #ffffff;
+
+  --color-info: #0ea5e9;
+  --color-info-dark: #0284c7;
+
+  --color-success: #10b981;
+  --color-success-dark: #059669;
+
+  --color-warning: #f59e0b;
+  --color-warning-dark: #d97706;
+
+  --color-danger: #ef4444;
+  --color-danger-dark: #dc2626;
+
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-serif:
+    Playfair Display, ui-serif, Georgia, Cambria, 'Times New Roman', Times,
+    serif;
+
+  --background-image-hero-pattern: url('https://placehold.co/1920x450/0a192f/9ca3af?text=Hajj+Umrah+Hero');
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility btn {
+  /* Komponen Tombol */
+  @apply inline-flex items-center justify-center rounded-md px-5 py-2.5 font-semibold text-center transition-all duration-300 ease-in-out;
+  @apply focus:outline-hidden focus:ring-2 focus:ring-offset-2;
+  @apply dark:focus:ring-offset-dark-base-100;
+}
+
+@utility btn-primary {
+  @apply btn bg-primary text-white shadow-xs;
+  @apply hover:bg-primary-dark;
+  @apply focus:ring-primary-light;
+  @apply dark:bg-dark-primary dark:hover:bg-dark-primary-dark dark:focus:ring-dark-primary-light;
+}
+
+@utility btn-secondary {
+  @apply btn bg-secondary text-neutral shadow-xs;
+  @apply hover:bg-secondary-dark;
+  @apply focus:ring-secondary-dark;
+  @apply dark:bg-dark-secondary dark:text-dark-base-text dark:hover:bg-dark-secondary-dark dark:focus:ring-dark-secondary-dark;
+}
+
+@utility btn-ghost {
+  @apply btn text-neutral hover:bg-neutral-light/50;
+  @apply dark:text-dark-base-text dark:hover:bg-dark-base-200;
+}
+
+@utility btn-icon {
+  @apply inline-flex items-center justify-center rounded-full p-2;
+  @apply text-neutral/70 hover:text-neutral hover:bg-neutral-light/50;
+  @apply dark:text-dark-base-text/70 dark:hover:text-dark-base-text dark:hover:bg-dark-base-200;
+  @apply transition-colors duration-200;
+}
+
+@utility card {
+  /* Komponen Card */
+  @apply overflow-hidden rounded-lg bg-white shadow-lg;
+  @apply dark:bg-dark-base-200 dark:shadow-dark-neutral/20;
+}
+
+@utility card-body {
+  @apply p-6;
+}
+
+@utility form-input {
+  /* Komponen Form (Override @tailwindcss/forms) */
+  @apply w-full rounded-md border-neutral-light/50 bg-white text-neutral shadow-xs;
+  @apply focus:border-primary focus:ring-1 focus:ring-primary;
+  @apply dark:border-dark-base-300 dark:bg-dark-base-200 dark:text-dark-base-text;
+  @apply dark:focus:border-dark-primary dark:focus:ring-dark-primary;
+  @apply transition duration-200;
+  &::placeholder {
+    @apply text-neutral/50 dark:text-dark-base-text/50;
+  }
+}
+
+@utility form-textarea {
+  @apply w-full rounded-md border-neutral-light/50 bg-white text-neutral shadow-xs;
+  @apply focus:border-primary focus:ring-1 focus:ring-primary;
+  @apply dark:border-dark-base-300 dark:bg-dark-base-200 dark:text-dark-base-text;
+  @apply dark:focus:border-dark-primary dark:focus:ring-dark-primary;
+  @apply transition duration-200;
+  &::placeholder {
+    @apply text-neutral/50 dark:text-dark-base-text/50;
+  }
+}
+
+@utility form-select {
+  @apply w-full rounded-md border-neutral-light/50 bg-white text-neutral shadow-xs;
+  @apply focus:border-primary focus:ring-1 focus:ring-primary;
+  @apply dark:border-dark-base-300 dark:bg-dark-base-200 dark:text-dark-base-text;
+  @apply dark:focus:border-dark-primary dark:focus:ring-dark-primary;
+  @apply transition duration-200;
+}
+
+@utility form-multiselect {
+  @apply w-full rounded-md border-neutral-light/50 bg-white text-neutral shadow-xs;
+  @apply focus:border-primary focus:ring-1 focus:ring-primary;
+  @apply dark:border-dark-base-300 dark:bg-dark-base-200 dark:text-dark-base-text;
+  @apply dark:focus:border-dark-primary dark:focus:ring-dark-primary;
+  @apply transition duration-200;
+}
+
+@utility form-checkbox {
+  @apply rounded-sm border-neutral-light/50 text-primary shadow-xs;
+  @apply focus:ring-primary focus:ring-offset-0;
+  @apply dark:border-dark-base-300 dark:bg-dark-base-200;
+  @apply dark:text-dark-primary dark:focus:ring-dark-primary dark:focus:ring-offset-dark-base-100;
+}
+
+@utility form-radio {
+  @apply rounded-sm border-neutral-light/50 text-primary shadow-xs;
+  @apply focus:ring-primary focus:ring-offset-0;
+  @apply dark:border-dark-base-300 dark:bg-dark-base-200;
+  @apply dark:text-dark-primary dark:focus:ring-dark-primary dark:focus:ring-offset-dark-base-100;
+}
+
+@utility modal-backdrop {
+  /* Komponen Modal */
+  @apply fixed inset-0 z-40 bg-neutral-dark/60 backdrop-blur-xs;
+  @apply dark:bg-dark-neutral-dark/70;
+}
+
+@utility modal-box {
+  @apply fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2;
+  @apply rounded-lg bg-white p-6 shadow-2xl;
+  @apply dark:bg-dark-base-200;
+}
+
+@utility badge {
+  /* Komponen Badge */
+  @apply inline-flex items-center rounded-full px-3 py-0.5 text-sm font-medium;
+}
+
+@utility badge-primary {
+  @apply badge bg-primary-light/20 text-primary-dark;
+  @apply dark:bg-dark-primary/20 dark:text-dark-primary-light;
+}
+
+@utility badge-accent {
+  @apply badge bg-accent/20 text-accent-dark;
+  @apply dark:bg-dark-accent/20 dark:text-dark-accent;
+}
+
+@utility alert {
+  /* Komponen Alert */
+  @apply rounded-lg border p-4;
+}
+
+@utility alert-info {
+  @apply border-info/50 bg-info/10 text-info-dark;
+  @apply dark:border-info-dark/50 dark:bg-info-dark/10 dark:text-info;
+}
+
+@utility alert-success {
+  @apply border-success/50 bg-success/10 text-success-dark;
+  @apply dark:border-success-dark/50 dark:bg-success-dark/10 dark:text-success;
+}
+
+@utility container-auto {
+  /* Utility untuk container */
+  @apply container mx-auto px-4 sm:px-6 lg:px-8;
+}
 
 @layer base {
   /* Pengaturan dasar HTML dan Body */
@@ -29,110 +249,5 @@
   h4 { @apply text-xl md:text-2xl; }
   h5 { @apply text-lg md:text-xl; }
   h6 { @apply text-base md:text-lg; }
-}
-
-@layer components {
-  /* Komponen Tombol */
-  .btn {
-    @apply inline-flex items-center justify-center rounded-md px-5 py-2.5 font-semibold text-center transition-all duration-300 ease-in-out;
-    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
-    @apply dark:focus:ring-offset-dark-base-100;
-  }
-  .btn-primary {
-    @apply btn bg-primary text-white shadow-sm;
-    @apply hover:bg-primary-dark;
-    @apply focus:ring-primary-light;
-    @apply dark:bg-dark-primary dark:hover:bg-dark-primary-dark dark:focus:ring-dark-primary-light;
-  }
-  .btn-secondary {
-    @apply btn bg-secondary text-neutral shadow-sm;
-    @apply hover:bg-secondary-dark;
-    @apply focus:ring-secondary-dark;
-    @apply dark:bg-dark-secondary dark:text-dark-base-text dark:hover:bg-dark-secondary-dark dark:focus:ring-dark-secondary-dark;
-  }
-  .btn-ghost {
-    @apply btn text-neutral hover:bg-neutral-light/50;
-    @apply dark:text-dark-base-text dark:hover:bg-dark-base-200;
-  }
-  .btn-icon {
-    @apply inline-flex items-center justify-center rounded-full p-2;
-    @apply text-neutral/70 hover:text-neutral hover:bg-neutral-light/50;
-    @apply dark:text-dark-base-text/70 dark:hover:text-dark-base-text dark:hover:bg-dark-base-200;
-    @apply transition-colors duration-200;
-  }
-
-  /* Komponen Card */
-  .card {
-    @apply overflow-hidden rounded-lg bg-white shadow-lg;
-    @apply dark:bg-dark-base-200 dark:shadow-dark-neutral/20;
-  }
-  .card-body {
-    @apply p-6;
-  }
-
-  /* Komponen Form (Override @tailwindcss/forms) */
-  .form-input,
-  .form-textarea,
-  .form-select,
-  .form-multiselect {
-    @apply w-full rounded-md border-neutral-light/50 bg-white text-neutral shadow-sm;
-    @apply focus:border-primary focus:ring-1 focus:ring-primary;
-    @apply dark:border-dark-base-300 dark:bg-dark-base-200 dark:text-dark-base-text;
-    @apply dark:focus:border-dark-primary dark:focus:ring-dark-primary;
-    @apply transition duration-200;
-  }
-  .form-input::placeholder,
-  .form-textarea::placeholder {
-    @apply text-neutral/50 dark:text-dark-base-text/50;
-  }
-  .form-checkbox,
-  .form-radio {
-    @apply rounded border-neutral-light/50 text-primary shadow-sm;
-    @apply focus:ring-primary focus:ring-offset-0;
-    @apply dark:border-dark-base-300 dark:bg-dark-base-200;
-    @apply dark:text-dark-primary dark:focus:ring-dark-primary dark:focus:ring-offset-dark-base-100;
-  }
-
-  /* Komponen Modal */
-  .modal-backdrop {
-    @apply fixed inset-0 z-40 bg-neutral-dark/60 backdrop-blur-sm;
-    @apply dark:bg-dark-neutral-dark/70;
-  }
-  .modal-box {
-    @apply fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2;
-    @apply rounded-lg bg-white p-6 shadow-2xl;
-    @apply dark:bg-dark-base-200;
-  }
-
-  /* Komponen Badge */
-  .badge {
-    @apply inline-flex items-center rounded-full px-3 py-0.5 text-sm font-medium;
-  }
-  .badge-primary {
-    @apply badge bg-primary-light/20 text-primary-dark;
-    @apply dark:bg-dark-primary/20 dark:text-dark-primary-light;
-  }
-  .badge-accent {
-    @apply badge bg-accent/20 text-accent-dark;
-    @apply dark:bg-dark-accent/20 dark:text-dark-accent;
-  }
-
-  /* Komponen Alert */
-  .alert {
-    @apply rounded-lg border p-4;
-  }
-  .alert-info {
-    @apply border-info/50 bg-info/10 text-info-dark;
-    @apply dark:border-info-dark/50 dark:bg-info-dark/10 dark:text-info;
-  }
-  .alert-success {
-    @apply border-success/50 bg-success/10 text-success-dark;
-    @apply dark:border-success-dark/50 dark:bg-success-dark/10 dark:text-success;
-  }
-
-  /* Utility untuk container */
-  .container-auto {
-    @apply container mx-auto px-4 sm:px-6 lg:px-8;
-  }
 }
 
